@@ -11,8 +11,12 @@ jobs:
           choco install directx-sdk -y --no-progress
       - name: Build DLL
         run: |
-          msbuild LWK.sln /p:Configuration=Release /p:Platform=x86 /p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0 /p:TreatWarningAsError=false
+          $dx = "C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)"
+          $env:INCLUDE = "$dx\Include;$env:INCLUDE"
+          $env:LIB = "$dx\Lib\x86;$env:LIB"
+          msbuild LWK.sln /p:Configuration=Release /p:Platform=x86 /p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0 /p:TreatWarningAsError=false /p:UseEnv=true
       - uses: actions/upload-artifact@v4
         with:
           name: lwk-dll
           path: "**/Release/*.dll"
+
