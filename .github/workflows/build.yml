@@ -6,7 +6,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: microsoft/setup-msbuild@v2
-      - run: msbuild /p:Configuration=Release /p:Platform=x86
+      - name: Install DirectX SDK
+        run: |
+          choco install directx-sdk -y --no-progress
+      - name: Build DLL
+        run: |
+          msbuild LWK.sln /p:Configuration=Release /p:Platform=x86 /p:PlatformToolset=v143 /p:WindowsTargetPlatformVersion=10.0 /p:TreatWarningAsError=false
       - uses: actions/upload-artifact@v4
         with:
           name: lwk-dll
